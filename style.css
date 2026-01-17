@@ -1,0 +1,378 @@
+:root {
+    --bg-main: #0f172a;
+    --bg-sidebar: #1e293b;
+    --bg-card: #283548;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #3b82f6;
+    --success: #10b981;
+    --ml-yellow: #ffe600;
+    --border: #334155;
+
+    --wa-tint: rgba(16, 185, 129, 0.1);
+    --ml-tint: rgba(59, 130, 246, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-layout {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.logo h2 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.config-section {
+    margin-bottom: 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+/* Specific Section Styles */
+.wa-section {
+    background: var(--wa-tint);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.ml-section {
+    background: var(--ml-tint);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.config-section h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.wa-section h3 {
+    color: var(--success);
+}
+
+.ml-section h3 {
+    color: var(--accent);
+}
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 0.6rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 6px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* Main Area */
+.builder-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.builder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.totals-display {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.total-box {
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    min-width: 220px;
+    border: 1px solid var(--border);
+}
+
+.total-box span {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.total-box strong {
+    font-size: 1.8rem;
+    display: block;
+    line-height: 1.2;
+}
+
+.total-box small {
+    display: block;
+    font-size: 0.75rem;
+    margin-top: 0.4rem;
+    opacity: 0.7;
+}
+
+/* WhatsApp Box */
+.wa-box {
+    background: var(--wa-tint);
+    border-color: var(--success);
+}
+
+.wa-box strong {
+    color: var(--success);
+}
+
+.wa-box span {
+    color: var(--success);
+}
+
+/* ML Box */
+.ml-box {
+    background: var(--ml-tint);
+    border-color: var(--accent);
+}
+
+.ml-box strong {
+    color: var(--accent);
+}
+
+.ml-box span {
+    color: var(--accent);
+}
+
+/* Scroll Area for Tables */
+.builder-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.section-title {
+    margin: 1.5rem 0 0.5rem 0;
+}
+
+.section-title h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.table-card {
+    background: var(--bg-sidebar);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.builder-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.builder-table th {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    background: var(--bg-card);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.builder-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.builder-table tr:last-child td {
+    border-bottom: none;
+}
+
+.row-category {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.row-select select {
+    width: 100%;
+    padding: 0.5rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 6px;
+}
+
+.row-price {
+    font-family: monospace;
+    font-size: 1rem;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.add-custom-wrapper {
+    padding: 1rem;
+}
+
+.btn-dashed {
+    width: 100%;
+    background: none;
+    border: 2px dashed var(--border);
+    color: var(--text-secondary);
+    padding: 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-dashed:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Buttons */
+.btn-secondary {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--bg-sidebar);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 400px;
+    border: 1px solid var(--border);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.form-row input {
+    flex: 1;
+    padding: 0.8rem;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}

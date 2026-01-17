@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizador PC Pro V6</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-layout">
+        <!-- Sidebar: Pricing Variables -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>PC Builder <span class="accent">V6</span></h2>
+            </div>
+
+            <div class="config-section">
+                <h3>Variables de Precio</h3>
+                <div class="input-group">
+                    <label>Dólar Hoy ($)</label>
+                    <input type="number" id="inputDolar" value="1505">
+                </div>
+                <div class="input-group">
+                    <label>Comisión ML (%)</label>
+                    <input type="number" id="inputCommission" value="13" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label>Retención IIBB (%)</label>
+                    <input type="number" id="inputIIBB" value="0" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label>Margen Ganancia (%)</label>
+                    <input type="number" id="inputMargin" value="35" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Costo Fijo (ARS)</label>
+                    <input type="number" id="inputFixed" value="11000">
+                </div>
+            </div>
+
+            <div class="config-section wa-section">
+                <h3>Financiación WhatsApp</h3>
+                <div class="input-group">
+                    <label>Cuotas con Recargo</label>
+                    <select id="selectInstallmentsWA">
+                        <option value="0" selected>1 Pago (0%)</option>
+                        <option value="3">3 Cuotas (21%)</option>
+                        <option value="6">6 Cuotas (30%)</option>
+                        <option value="9">9 Cuotas (40%)</option>
+                        <option value="12">12 Cuotas (52%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="config-section ml-section">
+                <h3>Financiación Mercado Libre</h3>
+                <div class="input-group">
+                    <label>Opción Cuotas</label>
+                    <select id="selectInstallmentsML">
+                        <option value="0" selected>1 cuota (0%)</option>
+                        <option value="special">3 a 12 cuotas (4%)</option>
+                        <option value="3">3 cuotas (8.2%)</option>
+                        <option value="6">6 cuotas (12.7%)</option>
+                        <option value="9">9 cuotas (17.4%)</option>
+                        <option value="12">12 cuotas (21.8%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="btnOpenInventory" class="btn-dashed" style="margin-bottom: 1rem;">📦 Gestión
+                    Productos</button>
+                <button id="btnReset" class="btn-secondary">Reiniciar Todo</button>
+            </div>
+        </aside>
+
+        <!-- Main Content: Builder -->
+        <main class="builder-container">
+
+            <div class="builder-header">
+                <h1>Configuración de Equipo</h1>
+                <div class="totals-display">
+                    <div class="total-box wa-box">
+                        <span>Precio WhatsApp</span>
+                        <strong id="displayPriceWA">$0.00</strong>
+                        <small>Costo + Margen + Recargo WA</small>
+                    </div>
+                    <div class="total-box ml-box">
+                        <span>Precio Mercado Libre</span>
+                        <strong id="displayPriceML">$0.00</strong>
+                        <small>Costo + Fees + Recargo ML</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="builder-scroll-area">
+
+                <!-- SECTION 1: CORE PC -->
+                <div class="section-title">
+                    <h3>🖥️ Componentes Principales</h3>
+                </div>
+                <div class="table-card">
+                    <table class="builder-table">
+                        <thead>
+                            <tr>
+                                <th width="5%"></th>
+                                <th width="20%">Categoría</th>
+                                <th width="55%">Componente</th>
+                                <th width="15%">Precio (USD)</th>
+                                <th width="5%"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableCore">
+                            <!-- JS injected -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SECTION 2: ACCESSORIES -->
+                <div class="section-title">
+                    <h3>🖱️ Accesorios y Periféricos</h3>
+                </div>
+                <div class="table-card">
+                    <table class="builder-table">
+                        <thead>
+                            <tr>
+                                <th width="5%"></th>
+                                <th width="20%">Categoría</th>
+                                <th width="55%">Componente</th>
+                                <th width="15%">Precio (USD)</th>
+                                <th width="5%"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableAccessories">
+                            <!-- JS injected -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SECTION 3: CUSTOM -->
+                <div class="section-title">
+                    <h3>✨ Adicionales</h3>
+                </div>
+                <div class="table-card">
+                    <table class="builder-table">
+                        <tbody id="tableCustom">
+                            <!-- JS injected -->
+                        </tbody>
+                    </table>
+                    <div class="add-custom-wrapper">
+                        <button id="btnAddCustom" class="btn-dashed">+ Agregar Item Personalizado</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal for Custom Item -->
+    <div id="customItemModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Agregar Item Personalizado</h3>
+            <div class="form-row">
+                <input type="text" id="customName" placeholder="Nombre (Ej: Servicio Armado)">
+                <input type="number" id="customPrice" placeholder="Costo USD">
+            </div>
+            <div class="modal-actions">
+                <button id="btnCancelCustom" class="btn-text">Cancelar</button>
+                <button id="btnSaveCustom" class="btn-primary">Agregar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Inventory Management (Split View) -->
+    <div id="inventoryModal" class="modal hidden">
+        <div class="modal-content" style="width: 850px; display:flex; gap: 2rem;">
+
+            <!-- LEFT: Add New -->
+            <div style="flex:1;">
+                <h3>Agregar Nuevo Producto</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">
+                    Crea un producto nuevo que no exista en la lista.
+                </p>
+
+                <div class="form-row">
+                    <select id="invCategory">
+                        <!-- JS populated -->
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="invName" placeholder="Nombre del Producto">
+                    <input type="number" id="invPrice" placeholder="Precio USD">
+                </div>
+
+                <div class="modal-actions">
+                    <button id="btnSaveInventory" class="btn-primary" style="width:100%">Guardar Nuevo</button>
+                </div>
+
+                <div
+                    style="margin-top: 2rem; max-height: 200px; overflow-y: auto; border-top: 1px solid var(--border); padding-top: 1rem;">
+                    <h4 style="font-size: 0.85rem; margin-bottom: 0.5rem;">Mis Componentes:</h4>
+                    <ul id="inventoryList" style="list-style: none; font-size: 0.85rem;">
+                        <!-- JS populated -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DIVIDER -->
+            <div style="width:1px; background: var(--border);"></div>
+
+            <!-- RIGHT: Edit Price -->
+            <div style="flex:1;">
+                <h3>Editar Precio Existente</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">
+                    Modifica el costo de cualquier componente de la lista.
+                </p>
+
+                <div class="form-row">
+                    <select id="editCategory">
+                        <option value="">Seleccionar Categoría...</option>
+                        <!-- JS populated -->
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <select id="editProduct" disabled>
+                        <option value="">Primero elige categoría...</option>
+                        <!-- JS populated -->
+                    </select>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Precio Actual:</p>
+                    <strong id="currentPriceDisplay"
+                        style="font-size: 1.2rem; display:block; margin-bottom: 0.5rem;">-</strong>
+
+                    <input type="number" id="editNewPrice" placeholder="Nuevo Precio USD"
+                        style="width:100%; padding:0.5rem; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:white;">
+                </div>
+
+                <div class="modal-actions" style="justify-content: space-between;">
+                    <button id="btnCloseInventory" class="btn-text">Cerrar</button>
+                    <button id="btnUpdatePrice" class="btn-primary">Actualizar Precio</button>
+                </div>
+
+                <div
+                    style="margin-top: 2rem; max-height: 200px; overflow-y: auto; border-top: 1px solid var(--border); padding-top: 1rem;">
+                    <h4 style="font-size: 0.85rem; margin-bottom: 0.5rem;">Precios Editados:</h4>
+                    <ul id="overridesList" style="list-style: none; font-size: 0.85rem;">
+                        <!-- JS populated -->
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
